@@ -6,12 +6,12 @@
     "Revise for CM essay due Friday"
   ],
   "whoop": {
-    "recovery": 79,
-    "hrv": 116,
+    "recovery": 84,
+    "hrv": 119,
     "rhr": 42,
     "sleep_score": 89,
-    "strain": 0.1,
-    "fetched_at": "2026-12-10T06:10:58Z"
+    "strain": 7.0,
+    "fetched_at": "2026-12-10T17:56:49Z"
   },
   "habits": [
     "Stretching",
