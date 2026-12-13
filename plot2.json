@@ -199,6 +199,15 @@
       "ask": true,
       "done": false,
       "sort": 22
+    },
+    {
+      "id": "A108",
+      "t": "Christmas room review: revisit where the wine store goes (not under the stairs)",
+      "due": "2027-01-03",
+      "who": "Tom & Annie",
+      "ask": true,
+      "done": false,
+      "sort": 23
     }
   ]
 }
