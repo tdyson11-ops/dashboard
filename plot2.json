@@ -1,5 +1,5 @@
 {
-  "updated": "13 Dec 2026",
+  "updated": "13 Dec 2026 (latest drawings)",
   "source": "North Thoresby master project tracker (Plot 2 focus list)",
   "tasks": [
     {
@@ -44,12 +44,12 @@
       "due": "2026-12-20",
       "who": "Tom",
       "ask": true,
-      "done": false,
+      "done": true,
       "sort": 5
     },
     {
       "id": "A005",
-      "t": "Confirm which kitchen layout is current: L-shaped island, or 1,400mm island with hob",
+      "t": "Confirm kitchen layout B (hob island + dining table). It matches the new drawings",
       "due": "2026-12-20",
       "who": "Tom & Annie",
       "ask": true,
@@ -121,7 +121,7 @@
     },
     {
       "id": "A028",
-      "t": "Find out what the boxing over the dining table needs (before joists)",
+      "t": "Dining table boxing: likely the steel beam (L20). Ask Cyden for the beam size and drop",
       "due": "2026-12-23",
       "who": "Tom",
       "ask": true,
@@ -163,6 +163,42 @@
       "ask": true,
       "done": false,
       "sort": 18
+    },
+    {
+      "id": "A103",
+      "t": "Ask Cyden: are the 13 Dec plans the current revision? (marked 'preliminary')",
+      "due": "2026-12-18",
+      "who": "Tom",
+      "ask": false,
+      "done": false,
+      "sort": 19
+    },
+    {
+      "id": "A105",
+      "t": "Bifold size mismatch: plan 2,710 x 2,250 vs schedule 2,710 x 2,175. Confirm with Cyden",
+      "due": "2026-12-20",
+      "who": "Tom",
+      "ask": true,
+      "done": false,
+      "sort": 20
+    },
+    {
+      "id": "A104",
+      "t": "Keep ground floor as drawn (study + combined WC-Utility), or still change it? Walls are load bearing, so decide before joists",
+      "due": "2026-12-23",
+      "who": "Tom & Annie",
+      "ask": true,
+      "done": false,
+      "sort": 21
+    },
+    {
+      "id": "A106",
+      "t": "Get latest elevations to confirm garage roof (hipped or gable)",
+      "due": "2026-12-23",
+      "who": "Tom",
+      "ask": true,
+      "done": false,
+      "sort": 22
     }
   ]
 }
