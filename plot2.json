@@ -154,6 +154,15 @@
       "ask": true,
       "done": false,
       "sort": 17
+    },
+    {
+      "id": "A102",
+      "t": "Christmas break: run through the room designs again using the Room Specs tab",
+      "due": "2027-01-03",
+      "who": "Tom",
+      "ask": true,
+      "done": false,
+      "sort": 18
     }
   ]
 }
