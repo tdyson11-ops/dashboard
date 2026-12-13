@@ -49,11 +49,11 @@
     },
     {
       "id": "A005",
-      "t": "Confirm kitchen layout B (hob island + dining table). It matches the new drawings",
+      "t": "Kitchen layout: signed off (L-shaped island, downdraft hob on island)",
       "due": "2026-12-20",
       "who": "Tom & Annie",
       "ask": true,
-      "done": false,
+      "done": true,
       "sort": 6
     },
     {
@@ -130,8 +130,8 @@
     },
     {
       "id": "A020",
-      "t": "Island hob extraction: choose extractor type and agree the duct route through the joists",
-      "due": "2026-12-23",
+      "t": "Downdraft hob: ducted under the screed or recirculating? Plus island power ducts (before UFH/screed)",
+      "due": "2027-01-31",
       "who": "Kitchen designer",
       "ask": true,
       "done": false,
@@ -139,7 +139,7 @@
     },
     {
       "id": "A021",
-      "t": "Check the joist layout allows the extract duct, soil stacks and dining ceiling feature",
+      "t": "Check the joist layout allows soil stacks and the dining ceiling feature",
       "due": "2026-12-23",
       "who": "Cyden site manager",
       "ask": true,
