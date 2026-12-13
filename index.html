@@ -835,6 +835,26 @@
       line-height: 1.5;
     }
 
+    /* ── Plot 2 – this week (house-build tick list, under the diary) ── */
+    #p2-card > summary .p2-sum { display: flex; align-items: baseline; gap: 0.4rem; }
+    .p2-row { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border); font-size: 0.83rem; }
+    .p2-row:last-child { border-bottom: none; }
+    .p2-row .habit-check { cursor: pointer; margin-top: 0.05rem; -webkit-tap-highlight-color: transparent; }
+    .p2-row.done .habit-check { background: var(--green); border-color: var(--green); }
+    .p2-body { flex: 1; min-width: 0; }
+    .p2-text { line-height: 1.35; overflow-wrap: anywhere; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .p2-row.done .p2-text { color: var(--muted); text-decoration: line-through; }
+    .p2-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.2rem; font-size: 0.66rem; color: var(--muted); }
+    .p2-ask { color: var(--amber); font-weight: 600; }
+    .p2-row.done .p2-ask { color: var(--muted); }
+    .p2-note { width: 100%; margin-top: 0.45rem; min-height: 2.4rem; resize: vertical; box-sizing: border-box;
+      background: #111; color: inherit; border: 1px solid var(--border); border-radius: 6px;
+      font: inherit; font-size: 0.78rem; padding: 0.4rem 0.5rem; }
+    .p2-note:focus { outline: none; border-color: var(--amber); }
+    .p2-head-over { color: var(--red); }
+    .p2-foot { font-size: 0.64rem; color: var(--muted); margin-top: 0.6rem; }
+
     /* ── Collapsible sections ── */
     details.card > summary {
       list-style: none;
@@ -951,6 +971,15 @@
 <div class="section" id="cal-section" hidden>
   <div class="section-label">Diary <span class="summary-sub" id="cal-age"></span></div>
   <div class="card" id="cal-card"></div>
+</div>
+
+<!-- PLOT 2 – THIS WEEK (house-build tick list from plot2.json) -->
+<div class="section" id="p2-section" hidden>
+  <div class="section-label">Plot 2 – this week 🏠</div>
+  <details class="card" id="p2-card">
+    <summary><span class="p2-sum">Next 7 days <span class="summary-sub" id="p2-count"></span></span><span class="chev">›</span></summary>
+    <div id="p2-list"></div>
+  </details>
 </div>
 
 <!-- TODAY'S FOCUS -->
@@ -2775,6 +2804,112 @@
   // ── Load data ──
   // `manual` = the user tapped ↻, so give explicit feedback and take the
   // extra steps that make a stale app pick up a new deploy.
+  // ── Plot 2 – this week ──
+  // The task list comes from plot2.json (kept up to date by Claude from the
+  // North Thoresby project tracker). Your ticks and decision notes live in
+  // `dash-plot2-week-v1` ({ id: { done, doneAt, note } }), synced like habits,
+  // so a refreshed task list never wipes what you've ticked.
+  var P2KEY = 'dash-plot2-week-v1';
+  var P2OPEN = 'dash-plot2-open';         // this device only: card open or shut
+  var p2Tasks = [];
+  function p2State() {
+    try { return JSON.parse(localStorage.getItem(P2KEY)) || {}; } catch (e) { return {}; }
+  }
+  function p2Done(t, st) { return st[t.id] ? !!st[t.id].done : !!t.done; }
+  function p2DayLabel(key) {
+    var d = new Date(key + 'T00:00:00');
+    var diff = Math.round((d - new Date(todayKey() + 'T00:00:00')) / 86400000);
+    var name = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    return diff === 0 ? 'Today · ' + name : diff === 1 ? 'Tomorrow · ' + name : name;
+  }
+  function togglePlot2(id) {
+    var st = p2State();
+    var t = p2Tasks.filter(function (x) { return x.id === id; })[0];
+    if (!t) return;
+    var cur = st[id] || {};
+    var done = !p2Done(t, st);
+    st[id] = { done: done, doneAt: done ? new Date().toISOString() : null, note: cur.note || '' };
+    localStorage.setItem(P2KEY, JSON.stringify(st));
+    renderPlot2();
+    if (done && t.ask) {
+      var box = document.getElementById('p2-note-' + id);
+      if (box) box.focus();
+    }
+  }
+  function notePlot2(id, el) {
+    var st = p2State();
+    var cur = st[id] || { done: true, doneAt: new Date().toISOString() };
+    cur.note = el.value;
+    st[id] = cur;
+    localStorage.setItem(P2KEY, JSON.stringify(st));
+  }
+  function p2Row(t, st) {
+    var done = p2Done(t, st);
+    var note = (st[t.id] && st[t.id].note) || '';
+    var id = esc(t.id);
+    return '<div class="p2-row' + (done ? ' done' : '') + '">' +
+      '<span class="habit-check" onclick="togglePlot2(\'' + id + '\')">' + (done ? '✓' : '') + '</span>' +
+      '<div class="p2-body">' +
+        '<div class="p2-text" onclick="togglePlot2(\'' + id + '\')">' + esc(t.t) + '</div>' +
+        '<div class="p2-meta">' + (t.who ? '<span>' + esc(t.who) + '</span>' : '') +
+          (t.ask ? '<span class="p2-ask">· needs a decision</span>' : '') + '</div>' +
+        (done && t.ask ? '<textarea class="p2-note" id="p2-note-' + id + '" rows="2" placeholder="What was decided? (optional)" oninput="notePlot2(\'' + id + '\', this)">' + esc(note) + '</textarea>' : '') +
+      '</div></div>';
+  }
+  function renderPlot2() {
+    var sec = document.getElementById('p2-section');
+    if (!p2Tasks.length) { sec.hidden = true; return; }
+    var st = p2State();
+    var today = todayKey(), end = dateKeyAgo(-7);
+    var over = [], week = {}, later = [];
+    p2Tasks.forEach(function (t) {
+      var done = p2Done(t, st);
+      if (!t.due || t.due > end) { later.push(t); return; }
+      if (t.due < today) { if (!done) over.push(t); return; }   // ticked & past: drop off
+      (week[t.due] = week[t.due] || []).push(t);
+    });
+    var shown = over.concat([].concat.apply([], Object.keys(week).map(function (k) { return week[k]; })));
+    var ticked = shown.filter(function (t) { return p2Done(t, st); }).length;
+    document.getElementById('p2-count').textContent = shown.length
+      ? ticked + ' / ' + shown.length + ' ticked' + (over.length ? ' · ' + over.length + ' overdue' : '')
+      : 'nothing due';
+
+    var html = '';
+    if (over.length) html += '<div class="cal-dayhead p2-head-over">Overdue</div>' + over.map(function (t) { return p2Row(t, st); }).join('');
+    Object.keys(week).sort().forEach(function (k) {
+      html += '<div class="cal-dayhead">' + esc(p2DayLabel(k)) + '</div>' + week[k].map(function (t) { return p2Row(t, st); }).join('');
+    });
+    if (!html) html = '<div class="cal-empty">Nothing due on Plot 2 in the next 7 days.</div>';
+    if (later.length) {
+      html += '<details class="focus-backlog"><summary>Coming up · ' + later.length + '<span class="chev">›</span></summary>' +
+        later.map(function (t) {
+          return '<div class="cal-dayhead">' + (t.due ? esc(p2DayLabel(t.due)) : 'No date') + '</div>' + p2Row(t, st);
+        }).join('') + '</details>';
+    }
+    if (window.__P2_UPDATED) html += '<div class="p2-foot">List updated ' + esc(window.__P2_UPDATED) + '</div>';
+    var list = document.getElementById('p2-list');
+    var laterOpen = list.querySelector('details.focus-backlog[open]');
+    list.innerHTML = html;
+    if (laterOpen) { var l = list.querySelector('details.focus-backlog'); if (l) l.open = true; }
+    sec.hidden = false;
+  }
+  function loadPlot2() {
+    return fetch('plot2.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        p2Tasks = (d.tasks || []).filter(function (t) { return t && t.id && t.t; })
+          .sort(function (a, b) { return (a.due || '9').localeCompare(b.due || '9') || (a.sort || 0) - (b.sort || 0); });
+        window.__P2_UPDATED = d.updated || '';
+        renderPlot2();
+      })
+      .catch(function () {});
+  }
+  (function () {
+    var card = document.getElementById('p2-card');
+    if (localStorage.getItem(P2OPEN) !== '0') card.open = true;
+    card.addEventListener('toggle', function () { localStorage.setItem(P2OPEN, card.open ? '1' : '0'); });
+  })();
+
   function loadData(manual) {
     var btn = document.getElementById('refresh-btn');
     var stamp = document.getElementById('last-updated');
@@ -2782,6 +2917,7 @@
       btn.classList.add('spinning');
       stamp.textContent = 'Checking…';
     }
+    loadPlot2();
     return fetch('data.json?v=' + Date.now(), { cache: 'no-store' })
       .then(function(r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);

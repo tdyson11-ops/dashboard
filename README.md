@@ -151,6 +151,21 @@ document.
 Run the function tests any time with `cd functions && npm test` — they use fakes, so no Firebase
 or network access is needed.
 
+## Plot 2 – this week (house build)
+
+A collapsible **Plot 2 – this week 🏠** card sits directly under the Diary. It lists the North Thoresby
+house-build tasks due in the next 7 days, grouped by day, with anything overdue and unticked at the top
+and later tasks folded under **Coming up**.
+
+- Tap a box (or the task) to tick it. Tasks marked **needs a decision** open an optional note box once
+  ticked, to record what was decided
+- Ticks and notes are stored in `dash-plot2-week-v1` and synced across devices like habit ticks
+- The task list itself is **`plot2.json`**, refreshed by Claude from the North Thoresby master project
+  tracker. Each task is `{ id, t, due, who, ask, done, sort }` — `due` is ISO `YYYY-MM-DD`, `ask: true`
+  means it needs a decision. Keep `id`s stable (the tracker refs, e.g. `A017`) so your ticks stay put;
+  `done: true` in the file also shows the task as ticked
+- The card remembers whether you left it open or shut on each device
+
 ## Today's diary (calendar)
 
 The **Diary** card (under Recovery / Habits) lists everything in the **next 7 days** (from the current
