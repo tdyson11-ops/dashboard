@@ -49,7 +49,8 @@ const SYNC_KEYS = [
   'dash-review-v1',       // Dashboard — Weekly reviews
   'dash-md-v1',           // Dashboard — Road to MD milestones
   'dash-cal-config-v1',   // Dashboard — calendar Worker address + key (private to your account)
-  'dash-plot2-v1'         // Dashboard — old Plot 2 ticks (read once when moving them into Focus)
+  'dash-plot2-v1',        // Dashboard — old Plot 2 ticks (read once when moving them into Focus)
+  'dash-plot2-week-v1'    // Dashboard — Plot 2 – this week: ticks + decision notes
 ];
 const REV_KEY = 'sync-rev';                       // last applied revision (per device, not synced)
 const CLIENT_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);

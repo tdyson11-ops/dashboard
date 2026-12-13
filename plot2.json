@@ -1,0 +1,159 @@
+{
+  "updated": "13 Dec 2026",
+  "source": "North Thoresby master project tracker (Plot 2 focus list)",
+  "tasks": [
+    {
+      "id": "A017",
+      "t": "Connect Microsoft 365 / Cyden OneDrive to Claude while IT gives you admin access",
+      "due": "2026-12-14",
+      "who": "Tom",
+      "ask": false,
+      "done": false,
+      "sort": 1
+    },
+    {
+      "id": "A001",
+      "t": "Get the latest construction programme from the site manager",
+      "due": "2026-12-18",
+      "who": "Tom",
+      "ask": true,
+      "done": false,
+      "sort": 2
+    },
+    {
+      "id": "A002",
+      "t": "Confirm first-fix electrical and plumbing dates",
+      "due": "2026-12-18",
+      "who": "Cyden site manager",
+      "ask": true,
+      "done": false,
+      "sort": 3
+    },
+    {
+      "id": "A003",
+      "t": "Get latest drawings with revision letters (GA, elevations, sections, electrical, site plan)",
+      "due": "2026-12-18",
+      "who": "Tom",
+      "ask": false,
+      "done": false,
+      "sort": 4
+    },
+    {
+      "id": "A004",
+      "t": "Check which alterations are on the latest drawings (lounge doors, utility, WC, garage, studio)",
+      "due": "2026-12-20",
+      "who": "Tom",
+      "ask": true,
+      "done": false,
+      "sort": 5
+    },
+    {
+      "id": "A005",
+      "t": "Confirm which kitchen layout is current: L-shaped island, or 1,400mm island with hob",
+      "due": "2026-12-20",
+      "who": "Tom & Annie",
+      "ask": true,
+      "done": false,
+      "sort": 6
+    },
+    {
+      "id": "A006",
+      "t": "Loft: boarding, ladder, light and socket (check truss design allows storage)",
+      "due": "2026-12-20",
+      "who": "Tom",
+      "ask": true,
+      "done": false,
+      "sort": 7
+    },
+    {
+      "id": "A008",
+      "t": "Finalise window and door spec: cream frames, W1–W19, rear bifold, front door",
+      "due": "2026-12-20",
+      "who": "Tom",
+      "ask": true,
+      "done": false,
+      "sort": 8
+    },
+    {
+      "id": "A009",
+      "t": "Set the overall budget for personal upgrades",
+      "due": "2026-12-20",
+      "who": "Tom & Annie",
+      "ask": true,
+      "done": false,
+      "sort": 9
+    },
+    {
+      "id": "A014",
+      "t": "Arrange kitchen design review",
+      "due": "2026-12-20",
+      "who": "Tom",
+      "ask": false,
+      "done": false,
+      "sort": 10
+    },
+    {
+      "id": "A015",
+      "t": "Sit down with Annie to agree interior style preferences",
+      "due": "2026-12-20",
+      "who": "Tom & Annie",
+      "ask": true,
+      "done": false,
+      "sort": 11
+    },
+    {
+      "id": "A016",
+      "t": "List bespoke items needing early manufacture and ask for lead times",
+      "due": "2026-12-20",
+      "who": "Tom",
+      "ask": true,
+      "done": false,
+      "sort": 12
+    },
+    {
+      "id": "A022",
+      "t": "Ask Cyden for a revised completion date (trusses now early/mid Feb)",
+      "due": "2026-12-20",
+      "who": "Tom",
+      "ask": true,
+      "done": false,
+      "sort": 13
+    },
+    {
+      "id": "A028",
+      "t": "Find out what the boxing over the dining table needs (before joists)",
+      "due": "2026-12-23",
+      "who": "Tom",
+      "ask": true,
+      "done": false,
+      "sort": 14
+    },
+    {
+      "id": "A020",
+      "t": "Island hob extraction: choose extractor type and agree the duct route through the joists",
+      "due": "2026-12-23",
+      "who": "Kitchen designer",
+      "ask": true,
+      "done": false,
+      "sort": 15
+    },
+    {
+      "id": "A021",
+      "t": "Check the joist layout allows the extract duct, soil stacks and dining ceiling feature",
+      "due": "2026-12-23",
+      "who": "Cyden site manager",
+      "ask": true,
+      "done": false,
+      "sort": 16
+    },
+    {
+      "id": "A024",
+      "t": "Heat pump: outdoor unit position, and underfloor heating or radiators per room",
+      "due": "2026-12-23",
+      "who": "Plumber/heating",
+      "ask": true,
+      "done": false,
+      "sort": 17
+    }
+  ]
+}
