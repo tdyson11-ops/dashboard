@@ -131,7 +131,7 @@
     {
       "id": "A020",
       "t": "Downdraft hob: ducted under the screed or recirculating? Plus island power ducts (before UFH/screed)",
-      "due": "2027-01-31",
+      "due": "2027-02-14",
       "who": "Kitchen designer",
       "ask": true,
       "done": false,
@@ -217,6 +217,15 @@
       "ask": false,
       "done": false,
       "sort": 24
+    },
+    {
+      "id": "A110",
+      "t": "Send the Christmas electrical/plumbing mark-up to Cyden as a draft for pricing (final by 14 Feb)",
+      "due": "2027-01-10",
+      "who": "Tom",
+      "ask": false,
+      "done": false,
+      "sort": 25
     }
   ]
 }
