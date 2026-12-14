@@ -130,11 +130,11 @@
     },
     {
       "id": "A020",
-      "t": "Downdraft hob: ducted under the screed or recirculating? Plus island power ducts (before UFH/screed)",
+      "t": "Downdraft hob: recirculating, island power already ducted (done)",
       "due": "2027-02-14",
       "who": "Kitchen designer",
       "ask": true,
-      "done": false,
+      "done": true,
       "sort": 15
     },
     {
