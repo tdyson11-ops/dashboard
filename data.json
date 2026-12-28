@@ -1,17 +1,17 @@
 {
-  "updated": "27 December 2026",
+  "updated": "28 December 2026",
   "focus": [
     "Review cash flow projections with Dad",
     "Submit NHBC stage inspection request \u2014 Plots 7-9",
     "Revise for CM essay due Friday"
   ],
   "whoop": {
-    "recovery": 90,
-    "hrv": 125,
-    "rhr": 47,
-    "sleep_score": 92,
-    "strain": 12.7,
-    "fetched_at": "2026-12-27T20:30:24Z"
+    "recovery": 85,
+    "hrv": 119,
+    "rhr": 46,
+    "sleep_score": 85,
+    "strain": 0.5,
+    "fetched_at": "2026-12-28T11:07:42Z"
   },
   "habits": [
     "Stretching",
